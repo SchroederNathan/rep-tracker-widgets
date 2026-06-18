@@ -2,7 +2,7 @@ import * as Haptics from "expo-haptics";
 import { Image } from "expo-image";
 import { Stack, useLocalSearchParams } from "expo-router";
 import { useEffect, useState } from "react";
-import { Pressable, Text, View } from "react-native";
+import { Pressable, ScrollView, Text, View } from "react-native";
 
 import {
   WORKOUTS,
@@ -51,9 +51,8 @@ export default function WorkoutScreen() {
   const label = WORKOUT_LABELS[workout];
 
   return (
-    <View style={{ flex: 1, alignItems: "center", padding: 20, gap: 8 }}>
+    <ScrollView contentInsetAdjustmentBehavior="automatic" contentContainerStyle={{ padding: 20, gap: 8, alignItems: "center" }}>
       <Stack.Screen options={{ title: label }} />
-
       <View
         style={{
           width: 96,
@@ -108,6 +107,6 @@ export default function WorkoutScreen() {
           </Text>
         </Pressable>
       </View>
-    </View>
+    </ScrollView>
   );
 }

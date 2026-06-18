@@ -1,6 +1,3 @@
-import { SFSymbolIcon } from "expo-router/build/native-tabs";
-
-
 export type Workout = "pushups" | "squats" | "pullups";
 
 export type RepLog = {
@@ -17,11 +14,12 @@ export const WORKOUT_LABELS: Record<Workout, string> = {
   pullups: "Pull-ups",
 };
 
-// SF Symbol names, shared by the app screens.
-export const WORKOUT_ICONS: Record<Workout, SFSymbolIcon> = {
-  pushups: { sf: "figure.strengthtraining.traditional" },
-  squats: { sf: "figure.cross.training" },
-  pullups: { sf: "figure.play" },
+// SF Symbol names, shared by the app screens. expo-image renders these with
+// the `sf:` prefix, e.g. <Image source={`sf:${WORKOUT_ICONS.pushups}`} />.
+export const WORKOUT_ICONS: Record<Workout, string> = {
+  pushups: "figure.strengthtraining.traditional",
+  squats: "figure.cross.training",
+  pullups: "figure.play",
 };
 
 // In-memory rep log. Lives for the lifetime of the JS runtime and is lost on a
